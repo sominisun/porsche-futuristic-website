@@ -1,0 +1,253 @@
+.cardLink {
+    text-decoration: none;
+    display: block;
+}
+
+.card {
+    position: relative;
+    background: rgba(13, 13, 18, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.5s var(--ease-out);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.card:hover {
+    transform: translateY(-12px) perspective(1000px) rotateX(2deg);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Holographic border */
+.holoBorder {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(135deg,
+            transparent 0%,
+            rgba(212, 175, 55, 0.3) 25%,
+            rgba(139, 92, 246, 0.3) 50%,
+            rgba(0, 229, 255, 0.3) 75%,
+            transparent 100%);
+    background-size: 400% 400%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: gradientMove 3s ease infinite paused;
+}
+
+.card:hover .holoBorder {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes gradientMove {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Image */
+.imageWrapper {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.card:hover .image {
+    transform: scale(1.08);
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            transparent 50%,
+            rgba(5, 5, 8, 0.8) 100%);
+    z-index: 1;
+}
+
+/* Quick view button */
+.quickView {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: rgba(5, 5, 8, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--phantom-white);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s var(--ease-out);
+}
+
+.card:hover .quickView {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quickView:hover {
+    background: var(--phantom-white);
+    color: var(--quantum-black);
+}
+
+/* Content */
+.content {
+    padding: 24px;
+}
+
+/* Badges */
+.evBadge {
+    background: rgba(0, 229, 255, 0.15) !important;
+    border: 1px solid var(--electric-cyan) !important;
+    color: var(--electric-cyan) !important;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.yearBadge {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid var(--ambient-purple) !important;
+    color: var(--ambient-purple) !important;
+    font-weight: 600;
+}
+
+/* Model info */
+.modelName {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--phantom-white);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.tagline {
+    color: var(--silver-mist);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Specs */
+.specs {
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.specItem {
+    text-align: left;
+}
+
+.specValue {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--phantom-white);
+    letter-spacing: -0.01em;
+}
+
+.specLabel {
+    font-size: 11px;
+    color: var(--silver-mist);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+/* Price */
+.priceLabel {
+    font-size: 11px;
+    color: var(--silver-mist);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--phantom-white);
+    letter-spacing: -0.02em;
+}
+
+/* Configure button */
+.configureBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--holo-gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.card:hover .configureBtn {
+    color: var(--phantom-white);
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* Neural pulse effect */
+.neuralPulse {
+    position: absolute;
+    inset: -50px;
+    background: radial-gradient(circle at center,
+            rgba(255, 23, 68, 0.15) 0%,
+            transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.card:hover .neuralPulse {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .imageWrapper {
+        height: 200px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .modelName {
+        font-size: 20px;
+    }
+}
